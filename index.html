@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Page 0 – Inscription maudite</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #020617;
+      --card: #020016;
+      --accent: #e11d48;
+      --accent-soft: #a855f7;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top, #1e1b4b 0, #020617 45%, #000 100%);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 2.5rem 1.5rem 3rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Aura bizarre */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(168, 85, 247, 0.4), transparent 60%),
+        radial-gradient(circle at 85% 100%, rgba(239, 68, 68, 0.4), transparent 60%);
+      mix-blend-mode: screen;
+      opacity: 0.8;
+      pointer-events: none;
+      animation: auraDrift 10s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes auraDrift {
+      0% { transform: translate3d(0,0,0) scale(1); }
+      50% { transform: translate3d(-18px,12px,0) scale(1.05); }
+      100% { transform: translate3d(12px,-10px,0) scale(1.03); }
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 920px;
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at 0 0, rgba(168, 85, 247, 0.4), transparent 60%),
+        radial-gradient(circle at 100% 0, rgba(225, 29, 72, 0.4), transparent 60%),
+        linear-gradient(135deg, #020617, #020617);
+      border-radius: 1.6rem;
+      padding: 1.9rem 1.7rem 2rem;
+      border: 1px solid rgba(129, 140, 248, 0.8);
+      box-shadow:
+        0 26px 70px rgba(0, 0, 0, 0.9),
+        0 0 40px rgba(168, 85, 247, 0.7);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "SIGN-UP 0.0.1-alpha";
+      position: absolute;
+      right: -14px;
+      bottom: -6px;
+      font-size: 2.6rem;
+      opacity: 0.05;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.9);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .chip span {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 14px rgba(225, 29, 72, 0.9);
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4vw, 2.8rem);
+      margin: 0 0 0.5rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 span {
+      color: var(--accent-soft);
+      text-shadow:
+        0 0 18px rgba(168, 85, 247, 0.9),
+        0 0 30px rgba(225, 29, 72, 0.8);
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .hero p strong {
+      color: #e5e7eb;
+    }
+
+    /* CARD FORMULAIRE */
+    .card {
+      background:
+        radial-gradient(circle at top, #020617 0, #020617 70%);
+      border-radius: 1.6rem;
+      padding: 1.9rem 1.7rem 2.2rem;
+      border: 1px solid rgba(79, 70, 229, 0.9);
+      box-shadow:
+        0 22px 65px rgba(0, 0, 0, 0.95),
+        0 0 32px rgba(59, 130, 246, 0.7);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: inherit;
+      border: 1px dashed rgba(248, 113, 113, 0.4);
+      filter: blur(3px);
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .card.shake {
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(3px); }
+      100% { transform: translateX(0); }
+    }
+
+    .card-title-small {
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      color: #a5b4fc;
+    }
+
+    .card h2 {
+      margin: 0.35rem 0 0.3rem;
+      font-size: 1.2rem;
+    }
+
+    .card-sub {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-bottom: 0.6rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem 1.2rem;
+    }
+
+    .field-group {
+      margin-top: 0.4rem;
+    }
+
+    label {
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #60a5fa;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="date"],
+    input[type="file"] {
+      width: 100%;
+      padding: 0.72rem 0.85rem;
+      border-radius: 0.85rem;
+      border: 1px solid rgba(59, 130, 246, 0.8);
+      background: rgba(15, 23, 42, 0.96);
+      color: #e5e7eb;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+    }
+
+    input::placeholder {
+      color: rgba(148, 163, 184, 0.7);
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      box-shadow:
+        0 0 20px rgba(225, 29, 72, 0.7),
+        0 0 28px rgba(79, 70, 229, 0.85);
+      transform: translateY(-1px);
+    }
+
+    /* avatar preview */
+    .avatar-preview {
+      margin-top: 0.45rem;
+      border-radius: 0.85rem;
+      border: 1px dashed rgba(148, 163, 184, 0.6);
+      padding: 0.5rem 0.7rem;
+      font-size: 0.78rem;
+      color: #9ca3af;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .avatar-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      background: radial-gradient(circle at 30% 20%, #f97316, #4c0519);
+      box-shadow:
+        0 0 12px rgba(248, 113, 113, 0.9),
+        0 0 22px rgba(168, 85, 247, 0.7);
+      flex-shrink: 0;
+    }
+
+    .avatar-text-main {
+      font-size: 0.8rem;
+      color: #e5e7eb;
+    }
+
+    .avatar-text-sub {
+      font-size: 0.72rem;
+      color: #9ca3af;
+    }
+
+    .helper-text {
+      margin-top: 0.25rem;
+      font-size: 0.76rem;
+      color: #9ca3af;
+    }
+
+    .helper-text strong {
+      color: #f97316;
+    }
+
+    .dob-status {
+      margin-top: 0.35rem;
+      font-size: 0.78rem;
+      color: #fbbf24;
+      min-height: 1.1rem;
+    }
+
+    .pass-status {
+      margin-top: 0.25rem;
+      font-size: 0.78rem;
+      color: #f97316;
+      min-height: 1.1rem;
+    }
+
+    .error-msg {
+      margin-top: 0.6rem;
+      font-size: 0.8rem;
+      color: #fecaca;
+      min-height: 1.1rem;
+    }
+
+    /* wrapper + œil inversé */
+    .password-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrapper input {
+      padding-right: 2.6rem;
+    }
+
+    .eye-toggle {
+      position: absolute;
+      right: 0.4rem;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: #e5e7eb;
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .eye-toggle:focus-visible {
+      outline: 2px solid #f97316;
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      border-radius: 999px;
+      border: none;
+      padding: 0.8rem 1.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 1.3rem;
+      background: radial-gradient(circle at top left, #f97316, var(--accent));
+      color: white;
+      box-shadow:
+        0 18px 45px rgba(225, 29, 72, 0.8),
+        0 0 30px rgba(248, 113, 113, 0.85);
+      font-size: 0.82rem;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+    }
+
+    .footer-note {
+      margin-top: 0.7rem;
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+
+    .avatar-status {
+      margin-top: 0.25rem;
+      font-size: 0.75rem;
+      color: #f97316;
+      min-height: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="chip">
+        <span></span>
+        Défi ergonomie — Page 0 (Inscription)
+      </div>
+      <h1><span>Pré-inscription</span> au cauchemar ergonomique</h1>
+      <p>
+        Avant même le login de la page 1, tu dois créer un compte ici.<br />
+        <strong>Attention :</strong> la date de naissance, le mot de passe
+        et l’avatar ne se comportent pas comme dans un vrai site sain d’esprit.
+      </p>
+    </section>
+
+    <section class="card" id="card">
+      <div class="card-title-small">Formulaire d’inscription</div>
+      <h2>Crée ton compte (très mal fichu)</h2>
+      <p class="card-sub">
+        Le système “corrige” ta date de naissance, sacrifie des caractères
+        de ton mot de passe et choisit un avatar à ta place. C’est voulu.
+      </p>
+
+      <form id="signup-form" novalidate>
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="username">Nom complet</label>
+            <input
+              id="username"
+              name="username"
+              type="text"
+              placeholder="Votre nom, victime volontaire"
+              autocomplete="off"
+              required
+            />
+            <div class="helper-text">
+              Champ “normal”. Profites-en, c’est rare dans ce site.
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="victime@example.com"
+              autocomplete="off"
+              required
+            />
+            <div class="helper-text">
+              L’email est à peu près normal. Pas pour longtemps, rassure-toi.
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="avatar">Avatar (image totalement ignorée)</label>
+            <input
+              id="avatar"
+              name="avatar"
+              type="file"
+              accept="image/*"
+            />
+            <div class="helper-text">
+              Tu crois choisir ton image, mais le système “optimise” :
+              soit il prend autre chose, soit il ne prend rien.
+            </div>
+            <div class="avatar-preview" id="avatarPreview">
+              <div class="avatar-icon" id="avatarIcon">👤</div>
+              <div>
+                <div class="avatar-text-main" id="avatarTextMain">
+                  Aucun avatar réellement sélectionné pour l’instant.
+                </div>
+                <div class="avatar-text-sub" id="avatarTextSub">
+                  Le système adore te laisser croire que tu as le contrôle.
+                </div>
+              </div>
+            </div>
+            <div id="avatarStatus" class="avatar-status"></div>
+          </div>
+
+          <div class="field-group">
+            <label for="dob">Date de naissance</label>
+            <input
+              id="dob"
+              name="dob"
+              type="date"
+              required
+            />
+            <div class="helper-text">
+              <strong>Règle maudite :</strong> la date que tu choisis est
+              “corrigée” :
+              <br />• Si tu choisis un jour pair, il est souvent transformé en jour impair
+              <br />• Les années récentes (genre 2000) deviennent plus vieilles (ex: 1978)
+            </div>
+            <div id="dobStatus" class="dob-status"></div>
+          </div>
+
+          <div class="field-group">
+            <label for="password">Mot de passe</label>
+            <div class="password-wrapper">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="off"
+                required
+                placeholder="Tape au moins 6 caractères..."
+              />
+              <button
+                type="button"
+                class="eye-toggle"
+                id="togglePass"
+                aria-label="Afficher / masquer le mot de passe (logique inversée)"
+                title="Afficher / masquer (logique inversée)"
+              >
+                👁
+              </button>
+            </div>
+            <div class="helper-text">
+              <strong>Règle sadique :</strong>
+              chaque <strong>3ᵉ caractère tapé</strong> est
+              automatiquement <strong>supprimé</strong> à partir de 7 caractères.<br />
+              En plus, le bouton “œil” est en <strong>mode inversé</strong> :
+              quand il dit “afficher”, il garde caché. Quand il dit “masquer”, il montre.
+            </div>
+            <div id="passStatus" class="pass-status"></div>
+          </div>
+        </div>
+
+        <button class="btn-primary" type="submit">
+          Créer le compte cassé
+        </button>
+
+        <div id="error-msg" class="error-msg"></div>
+        <div class="footer-note">
+          Si, malgré tout ça, tu arrives à t’inscrire,
+          tu seras redirigé vers <code>page1.html</code> pour continuer la torture.
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById("signup-form");
+      const card = document.getElementById("card");
+
+      const usernameInput = document.getElementById("username");
+      const emailInput = document.getElementById("email");
+      const dobInput = document.getElementById("dob");
+      const passwordInput = document.getElementById("password");
+
+      const avatarInput = document.getElementById("avatar");
+      const avatarStatusEl = document.getElementById("avatarStatus");
+      const avatarPreview = document.getElementById("avatarPreview");
+      const avatarIcon = document.getElementById("avatarIcon");
+      const avatarTextMain = document.getElementById("avatarTextMain");
+      const avatarTextSub = document.getElementById("avatarTextSub");
+
+      const dobStatusEl = document.getElementById("dobStatus");
+      const passStatusEl = document.getElementById("passStatus");
+      const errorMsgEl = document.getElementById("error-msg");
+
+      const togglePassBtn = document.getElementById("togglePass");
+
+      // ----------------- DATE DE NAISSANCE MANGÉE -----------------
+      function formatDateISO(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, "0");
+        const d = String(date.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + d;
+      }
+
+      dobInput.addEventListener("change", function () {
+        if (!dobInput.value) {
+          dobStatusEl.textContent = "";
+          return;
+        }
+
+        const original = dobInput.value; // ex: "2000-08-08"
+        const parts = original.split("-");
+        if (parts.length !== 3) return;
+
+        let year = parseInt(parts[0], 10);
+        let month = parseInt(parts[1], 10);
+        let day = parseInt(parts[2], 10);
+
+        const originalDisplay =
+          String(day).padStart(2, "0") + "/" +
+          String(month).padStart(2, "0") + "/" +
+          year;
+
+        // 1) Jour hacké
+        if (day === 8) {
+          day = 5;
+        } else if (day % 2 === 0) {
+          // si jour pair: on le réduit d’1 ou 2 au hasard
+          const delta = Math.random() < 0.5 ? 1 : 2;
+          day = Math.max(1, day - delta);
+        }
+
+        // 2) Année hackée
+        if (year >= 1995) {
+          // années récentes → on les vieillit fortement
+          const offset = 15 + Math.floor(Math.random() * 9); // 15 à 23 ans
+          year = year - offset;
+        } else if (year >= 1985 && year < 1995) {
+          // zone floue = bouge un peu
+          const offset = 5 + Math.floor(Math.random() * 5); // 5 à 9
+          year = year - offset;
+        } else if (year < 1970) {
+          // trop ancien ? on le rapproche un peu, mais pas trop
+          year = year + 5;
+        }
+
+        // Recrée une date (en gérant des jours trop grands, JS ajuste)
+        const adjusted = new Date(year, month - 1, day);
+        const adjustedISO = formatDateISO(adjusted);
+        dobInput.value = adjustedISO;
+
+        const adjDay = String(adjusted.getDate()).padStart(2, "0");
+        const adjMonth = String(adjusted.getMonth() + 1).padStart(2, "0");
+        const adjYear = adjusted.getFullYear();
+
+        const adjustedDisplay = adjDay + "/" + adjMonth + "/" + adjYear;
+
+        dobStatusEl.textContent =
+          "Tu as choisi : " + originalDisplay +
+          " → le système a enregistré : " + adjustedDisplay +
+          " (pour ta “sécurité”).";
+      });
+
+      // ----------------- AVATAR BIZARRE / IGNORÉ -----------------
+      const fakeAvatars = [
+        { emoji: "🌀", name: "gojo-void.png", note: "effet secondaire du domaine infini." },
+        { emoji: "😈", name: "sukuna-smile.gif", note: "tu n’as pas vraiment choisi ça, mais tant pis." },
+        { emoji: "💀", name: "cursed-user.png", note: "avatar généré par la malédiction UX." },
+        { emoji: "🦊", name: "renard-zoo-export.png", note: "importé illégalement de la page 2." },
+        { emoji: "👁️", name: "all-seeing-form.png", note: "te regarde rater tes inputs." }
+      ];
+
+      avatarInput.addEventListener("change", function () {
+        const files = avatarInput.files;
+        const hadFile = files && files.length > 0;
+        const random = Math.random();
+
+        if (!hadFile) {
+          // utilisateur clique, puis annule → message moqueur
+          avatarIcon.textContent = "👤";
+          avatarTextMain.textContent =
+            "Aucun fichier retenu. Même ton explorateur de fichiers a renoncé.";
+          avatarTextSub.textContent =
+            "Réessaie si tu aimes perdre du temps.";
+          avatarStatusEl.textContent = "";
+          return;
+        }
+
+        // 3 comportements possibles :
+        // 0–0.33 : le système ignore complètement le choix
+        // 0.33–0.66 : le système choisit un avatar maudit aléatoire
+        // 0.66–1 : le système fait semblant de respecter, mais annonce autre chose
+        if (random < 0.33) {
+          // ignore : efface la sélection
+          avatarInput.value = "";
+          avatarIcon.textContent = "🙃";
+          avatarTextMain.textContent =
+            "Le système a “perdu” l’image que tu viens de choisir.";
+          avatarTextSub.textContent =
+            "C’est une fonctionnalité, pas un bug (selon l’équipe produit).";
+          avatarStatusEl.textContent =
+            "Résultat : aucun avatar officiellement enregistré.";
+        } else if (random < 0.66) {
+          // choisit un avatar maudit aléatoire
+          const pick = fakeAvatars[Math.floor(Math.random() * fakeAvatars.length)];
+          avatarIcon.textContent = pick.emoji;
+          avatarTextMain.textContent =
+            "Avatar sélectionné par le système : " + pick.name;
+          avatarTextSub.textContent = pick.note;
+          avatarStatusEl.textContent =
+            "Ton image d’origine a été ignorée au profit de cet avatar “optimisé”.";
+        } else {
+          // fait semblant de respecter, mais change le texte
+          const userFile = files[0].name;
+          avatarIcon.textContent = "🎭";
+          avatarTextMain.textContent =
+            "Tu as choisi : " + userFile + ".";
+          avatarTextSub.textContent =
+            "Le système fera peut-être autre chose avec en production. Peut-être rien.";
+          avatarStatusEl.textContent =
+            "Statut : avatar accepté (sauf si le backend décide l’inverse).";
+        }
+      });
+
+      // ----------------- MOT DE PASSE QUI SACRIFIE DES CARACTÈRES -----------------
+      let lastLength = 0;
+      passwordInput.addEventListener("input", function () {
+        let value = passwordInput.value;
+        const currentLength = value.length;
+
+        if (currentLength > lastLength) {
+          // on vient d'ajouter au moins 1 caractère
+
+          // 👉 jusqu'à 6 caractères, on laisse "tranquille"
+          if (currentLength <= 6) {
+            passStatusEl.textContent =
+              "Profite : jusqu’à 6 caractères, le système se retient (un peu).";
+            passStatusEl.style.color = "#9ca3af";
+          } else {
+            // à partir de 7+, on commence les sacrifices
+            if (currentLength % 3 === 0) {
+              // sacrifice du dernier caractère
+              value = value.slice(0, -1);
+              passwordInput.value = value;
+              passStatusEl.textContent =
+                "Le système a sacrifié un caractère pour maintenir le chaos au-delà de 6.";
+              passStatusEl.style.color = "#f97316";
+            } else {
+              passStatusEl.textContent =
+                "Zone maudite : au-dessus de 6, un caractère sur 3 disparaît.";
+              passStatusEl.style.color = "#9ca3af";
+            }
+          }
+        } else {
+          // suppression manuelle
+          passStatusEl.textContent =
+            "Même quand tu effaces, le mot de passe reste pénible.";
+          passStatusEl.style.color = "#9ca3af";
+        }
+
+        lastLength = passwordInput.value.length;
+      });
+
+      // ----------------- ŒIL INVERSÉ (AFFICHER / MASQUER À L’ENVERS) ---------
+      let expectShow = true; // true = le bouton affiche 👁 (le user croit que ça va montrer)
+
+      function updateEyeLabel() {
+        if (expectShow) {
+          togglePassBtn.textContent = "👁";   // "afficher" (mais ne montrera pas)
+        } else {
+          togglePassBtn.textContent = "🙈";  // "masquer" (mais montrera)
+        }
+      }
+
+      updateEyeLabel();
+
+      togglePassBtn.addEventListener("click", function () {
+        if (expectShow) {
+          // L’utilisateur croit "afficher" → on s’assure que c’est caché
+          passwordInput.type = "password";
+          passStatusEl.textContent =
+            "Tu as demandé à afficher → le système le garde bien caché. Logique inversée.";
+          passStatusEl.style.color = "#f97316";
+        } else {
+          // L’utilisateur croit "masquer" → on affiche en clair
+          passwordInput.type = "text";
+          passStatusEl.textContent =
+            "Tu as demandé à masquer → le système l’affiche en clair. Bravo le design.";
+          passStatusEl.style.color = "#4ade80";
+        }
+
+        // On inverse ce que le bouton affichera au prochain tour
+        expectShow = !expectShow;
+        updateEyeLabel();
+      });
+
+      // ----------------- VALIDATION FORMULAIRE -----------------
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        errorMsgEl.textContent = "";
+        card.classList.remove("shake");
+
+        const username = usernameInput.value.trim();
+        const email = emailInput.value.trim();
+        const dob = dobInput.value;
+        const pass = passwordInput.value;
+
+        const errors = [];
+
+        if (!username) {
+          errors.push("Le nom complet est obligatoire.");
+        }
+        if (!email) {
+          errors.push("L’email est obligatoire.");
+        } else if (!email.includes("@") || !email.includes(".")) {
+          errors.push("Cet email a l’air encore plus bizarre que le formulaire.");
+        }
+        if (!dob) {
+          errors.push("La date de naissance est obligatoire (même si elle est sabotée).");
+        }
+        if (!pass || pass.length < 6) {
+          errors.push("Le mot de passe doit contenir au moins 6 caractères après sacrifices.");
+        }
+
+        if (errors.length > 0) {
+          errorMsgEl.textContent = errors.join(" ");
+          card.classList.add("shake");
+          setTimeout(() => card.classList.remove("shake"), 400);
+          return;
+        }
+
+        // Succès : petit résumé sadique + redirection
+        alert(
+          "Inscription réussie.\n\n" +
+          "Nom : " + username + "\n" +
+          "Email : " + email + "\n" +
+          "Date de naissance enregistrée : " + dob + "\n" +
+          "Mot de passe longueur finale : " + pass.length + "\n\n" +
+          "Direction page1.html pour la suite du cauchemar."
+        );
+
+        window.location.href = "page1.html";
+      });
+    })();
+  </script>
+</body>
+</html>

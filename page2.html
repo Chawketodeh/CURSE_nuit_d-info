@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Page 2 - Labyrinthe du Zoo Quantique</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* ========================================================================
+       🧠 PAGE 2 – LABYRINTHE DU ZOO QUANTIQUE (VERSION INSANE)
+       ======================================================================== */
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background:
+        radial-gradient(circle at 0% 0%, #22c55e 0 18%, transparent 40%),
+        radial-gradient(circle at 100% 0%, #f97316 0 18%, transparent 40%),
+        radial-gradient(circle at 0% 100%, #0ea5e9 0 18%, transparent 40%),
+        radial-gradient(circle at 100% 100%, #ec4899 0 18%, transparent 40%),
+        repeating-linear-gradient(
+          45deg,
+          #020617 0 6px,
+          #030712 6px 12px
+        );
+      background-blend-mode: screen, screen, screen, screen, normal;
+      color: #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      animation: bodyDrift 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes bodyDrift {
+      0% {
+        transform: scale(1) rotate(0deg);
+        filter: hue-rotate(0deg);
+      }
+      40% {
+        transform: scale(1.02) rotate(0.4deg);
+        filter: hue-rotate(8deg);
+      }
+      60% {
+        transform: scale(0.99) rotate(-0.3deg);
+        filter: hue-rotate(-10deg);
+      }
+      100% {
+        transform: scale(1.01) rotate(0.2deg);
+        filter: hue-rotate(4deg);
+      }
+    }
+
+    .noise-layer {
+      position: fixed;
+      inset: -10%;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(15, 23, 42, 0.7) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.7) 1px, transparent 1px);
+      background-size: 100% 2px, 2px 100%;
+      mix-blend-mode: soft-light;
+      opacity: 0.7;
+      z-index: 1;
+      animation: noiseShift 0.45s steps(2, end) infinite;
+    }
+
+    @keyframes noiseShift {
+      0% { transform: translate(0, 0); }
+      50% { transform: translate(1px, -1px); }
+      100% { transform: translate(-1px, 1px); }
+    }
+
+    .grid-layer {
+      position: fixed;
+      inset: -20%;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(148, 163, 184, 0.13), transparent 55%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(37, 99, 235, 0.3) 0 1px,
+          transparent 1px 6px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(16, 185, 129, 0.25) 0 1px,
+          transparent 1px 6px
+        );
+      mix-blend-mode: overlay;
+      opacity: 0.9;
+      z-index: 0;
+      animation: gridDrift 24s ease-in-out infinite alternate;
+    }
+
+    @keyframes gridDrift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-28px, -12px, 0) scale(1.03); }
+      100% { transform: translate3d(16px, 18px, 0) scale(0.99); }
+    }
+
+    .orbit-orb {
+      position: fixed;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, rgba(248, 250, 252, 0.9), transparent 60%);
+      mix-blend-mode: screen;
+      opacity: 0.6;
+      pointer-events: none;
+      z-index: 1;
+      filter: blur(1.2px);
+    }
+
+    .orbit-orb.orb-1 {
+      top: 8%;
+      left: 15%;
+      animation: orbMove1 26s ease-in-out infinite alternate;
+    }
+
+    .orbit-orb.orb-2 {
+      top: 70%;
+      left: 80%;
+      animation: orbMove2 22s ease-in-out infinite alternate;
+    }
+
+    .orbit-orb.orb-3 {
+      top: 60%;
+      left: 10%;
+      animation: orbMove3 28s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbMove1 {
+      0% { transform: translate(0, 0) scale(1); }
+      40% { transform: translate(40px, 20px) scale(1.1); }
+      80% { transform: translate(-30px, 10px) scale(0.9); }
+      100% { transform: translate(10px, -20px) scale(1.05); }
+    }
+
+    @keyframes orbMove2 {
+      0% { transform: translate(0, 0) scale(1.05); }
+      40% { transform: translate(-35px, -25px) scale(0.9); }
+      80% { transform: translate(20px, -5px) scale(1.1); }
+      100% { transform: translate(-15px, 25px) scale(0.95); }
+    }
+
+    @keyframes orbMove3 {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(10px, -20px) scale(0.96); }
+      100% { transform: translate(-20px, 15px) scale(1.08); }
+    }
+
+    .scene {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 900px;
+      padding: 2rem 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .box {
+      position: relative;
+      background:
+        radial-gradient(circle at top, rgba(15, 23, 42, 0.98), #020617 70%),
+        repeating-linear-gradient(
+          135deg,
+          rgba(34, 197, 94, 0.08) 0 10px,
+          rgba(34, 197, 94, 0.18) 10px 20px
+        );
+      border-radius: 1.8rem;
+      padding: 2.2rem 1.9rem 1.9rem;
+      width: min(520px, 100%);
+      border: 2px solid rgba(45, 212, 191, 0.9);
+      box-shadow:
+        0 22px 60px rgba(0, 0, 0, 0.9),
+        0 0 40px rgba(16, 185, 129, 0.8),
+        0 0 0 1px rgba(15, 118, 110, 0.9);
+      text-align: center;
+      overflow: hidden;
+      transform-origin: center;
+      animation: boxFloat 6.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes boxFloat {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      25% { transform: translate(-2px, -3px) rotate(-0.4deg) scale(1.01); }
+      50% { transform: translate(2px, 2px) rotate(0.5deg) scale(1.02); }
+      75% { transform: translate(-1px, 1px) rotate(-0.3deg) scale(1.01); }
+      100% { transform: translate(0, 0) rotate(0.2deg) scale(1.015); }
+    }
+
+    .box.shake {
+      animation: boxShake 0.35s ease;
+    }
+
+    @keyframes boxShake {
+      0%   { transform: translateX(0) rotate(0deg); }
+      20%  { transform: translateX(-8px) rotate(-1.2deg); }
+      40%  { transform: translateX(6px) rotate(0.8deg); }
+      60%  { transform: translateX(-4px) rotate(-0.6deg); }
+      80%  { transform: translateX(3px) rotate(0.3deg); }
+      100% { transform: translateX(0) rotate(0deg); }
+    }
+
+    .badge {
+      position: absolute;
+      top: 0.7rem;
+      left: 1.1rem;
+      font-size: 1.7rem;
+      text-shadow:
+        0 0 14px rgba(34, 197, 94, 0.9),
+        0 0 24px rgba(22, 163, 74, 0.7);
+      animation: badgeBob 3.4s ease-in-out infinite;
+    }
+
+    .badge-right {
+      position: absolute;
+      top: 0.7rem;
+      right: 1.3rem;
+      font-size: 1.7rem;
+      text-shadow:
+        0 0 14px rgba(56, 189, 248, 0.9),
+        0 0 24px rgba(37, 99, 235, 0.7);
+      animation: badgeBobAlt 4.2s ease-in-out infinite;
+    }
+
+    @keyframes badgeBob {
+      0% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-3px) rotate(-4deg); }
+      100% { transform: translateY(1px) rotate(3deg); }
+    }
+
+    @keyframes badgeBobAlt {
+      0% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(3px) rotate(4deg); }
+      100% { transform: translateY(-1px) rotate(-3deg); }
+    }
+
+    .badge-chip {
+      position: absolute;
+      top: 0.9rem;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0.18rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 185, 129, 0.9);
+      background: radial-gradient(circle at 0 0, #052e16, #022c22);
+      font-size: 0.72rem;
+      color: #a7f3d0;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.7);
+    }
+
+    h2 {
+      margin: 1.7rem 0 0.4rem;
+      font-size: 1.5rem;
+      color: #bbf7d0;
+      text-shadow:
+        0 0 16px rgba(34, 197, 94, 0.7),
+        0 0 35px rgba(22, 163, 74, 0.9);
+      letter-spacing: 0.05em;
+    }
+
+    h2 span {
+      color: #22c55e;
+    }
+
+    p {
+      margin: 0.2rem 0 0.8rem;
+      font-size: 0.9rem;
+      color: #a5f3fc;
+      line-height: 1.6;
+    }
+
+    p strong {
+      color: #f97316;
+    }
+
+    .street-wrapper {
+      margin: 0.8rem 0 1.1rem;
+    }
+
+    .street-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #22c55e;
+      margin-bottom: 0.25rem;
+      text-shadow: 0 0 10px rgba(16, 185, 129, 0.9);
+    }
+
+    .street {
+      position: relative;
+      width: 100%;
+      height: 46px;
+      border-radius: 999px;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(22, 163, 74, 0.3) 0%,
+          rgba(132, 204, 22, 0.9) 40%,
+          rgba(249, 115, 22, 0.9) 60%,
+          rgba(34, 197, 94, 0.3) 100%
+        );
+      box-shadow:
+        0 0 25px rgba(34, 197, 94, 0.7),
+        inset 0 0 0 2px rgba(15, 23, 42, 1),
+        0 12px 32px rgba(0, 0, 0, 0.9);
+      overflow: hidden;
+    }
+
+    .street-center-line {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      transform: translateY(-50%);
+      background-image: repeating-linear-gradient(
+        to right,
+        rgba(15, 23, 42, 0.95) 0 10px,
+        transparent 10px 20px
+      );
+      opacity: 0.9;
+      mix-blend-mode: multiply;
+    }
+
+    .street-start,
+    .street-end {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.7rem;
+      color: #052e16;
+      font-weight: 700;
+      text-shadow:
+        0 0 10px rgba(249, 250, 251, 0.8),
+        0 0 18px rgba(22, 163, 74, 0.8);
+    }
+
+    .street-start {
+      left: 10px;
+    }
+
+    .street-end {
+      right: 10px;
+    }
+
+    .street-start::before {
+      content: "🐾 ";
+    }
+
+    .street-end::after {
+      content: " 🎪";
+    }
+
+    .street-player {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #fef3c7, #f97316);
+      box-shadow:
+        0 0 18px rgba(249, 115, 22, 1),
+        0 0 30px rgba(22, 163, 74, 0.9);
+      transition: left 0.3s ease-out;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      border: 1px solid rgba(250, 250, 249, 0.6);
+      animation: foxWiggle 1.8s ease-in-out infinite;
+    }
+
+    .street-player::before {
+      content: "🦊";
+    }
+
+    @keyframes foxWiggle {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      25% { transform: translate(-50%, -60%) rotate(-8deg); }
+      50% { transform: translate(-50%, -40%) rotate(6deg); }
+      75% { transform: translate(-50%, -50%) rotate(-4deg); }
+      100% { transform: translate(-50%, -50%) rotate(0deg); }
+    }
+
+    .progress {
+      font-size: 0.8rem;
+      color: #a7f3d0;
+      margin-bottom: 0.4rem;
+      text-shadow: 0 0 8px rgba(16, 185, 129, 0.9);
+    }
+
+    .question-title {
+      margin-top: 0.4rem;
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: #bbf7d0;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .question-text {
+      font-size: 0.87rem;
+      color: #e0f2fe;
+      margin-bottom: 0.9rem;
+      line-height: 1.7;
+      text-shadow: 0 0 6px rgba(37, 99, 235, 0.5);
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-top: 0.2rem;
+      text-align: left;
+      position: relative;
+      transform-origin: center;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.7rem;
+      border-radius: 0.95rem;
+      border: 1px solid #99f6e4;
+      background:
+        radial-gradient(circle at 0 0, #022c22, #042f2e);
+      transition:
+        transform 0.12s ease,
+        border-color 0.12s ease,
+        background 0.12s ease,
+        box-shadow 0.12s ease,
+        letter-spacing 0.12s ease;
+      box-shadow:
+        0 0 12px rgba(34, 197, 94, 0.7),
+        0 0 18px rgba(6, 182, 212, 0.7);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .option-row::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(45, 212, 191, 0.2) 40%,
+        rgba(6, 182, 212, 0.3) 70%,
+        transparent 100%
+      );
+      opacity: 0;
+      transform: translateX(-40%);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .option-row:hover::before {
+      opacity: 1;
+      transform: translateX(40%);
+    }
+
+    .option-row:hover {
+      transform: translateX(6px) scale(1.02) skewX(-1deg);
+      border-color: #22c55e;
+      background:
+        radial-gradient(circle at 20% 0, #022c22, #064e3b);
+      box-shadow:
+        0 10px 26px rgba(22, 163, 74, 0.7),
+        0 0 22px rgba(45, 212, 191, 0.7);
+      letter-spacing: 0.03em;
+    }
+
+    .option-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #22c55e;
+      cursor: pointer;
+      flex-shrink: 0;
+      transform: scale(1.05);
+    }
+
+    .option-label {
+      font-size: 0.86rem;
+      color: #ecfeff;
+      flex: 1;
+    }
+
+    .option-hint {
+      font-size: 0.72rem;
+      color: #a5f3fc;
+      white-space: nowrap;
+    }
+
+    .answer-zone {
+      margin-top: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .answer-zone label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #6ee7b7;
+      text-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+    }
+
+    #answerInput {
+      width: 82px;
+      padding: 0.42rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid #5eead4;
+      background: #022c22;
+      color: #ecfeff;
+      text-align: center;
+      font-size: 0.88rem;
+      outline: none;
+      box-shadow:
+        0 0 10px rgba(34, 197, 94, 0.7),
+        0 0 14px rgba(6, 182, 212, 0.7);
+    }
+
+    #answerInput::placeholder {
+      color: #0ea5e9;
+    }
+
+    .btn-validate {
+      border-radius: 999px;
+      border: 1px solid #22c55e;
+      background: conic-gradient(
+        from 0deg,
+        #22c55e,
+        #a3e635,
+        #f97316,
+        #22c55e
+      );
+      color: #022c22;
+      padding: 0.5rem 1.2rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+      transition:
+        background 0.12s ease,
+        transform 0.05s ease,
+        box-shadow 0.12s ease;
+      box-shadow:
+        0 14px 30px rgba(34, 197, 94, 0.8),
+        0 0 24px rgba(250, 204, 21, 0.9);
+      font-weight: 700;
+    }
+
+    .btn-validate:hover {
+      transform: translateY(-1px) scale(1.03) rotate(-0.8deg);
+      box-shadow:
+        0 18px 40px rgba(22, 163, 74, 0.9),
+        0 0 32px rgba(250, 204, 21, 1);
+    }
+
+    .status {
+      margin-top: 0.95rem;
+      min-height: 1.3rem;
+      font-size: 0.8rem;
+      color: #fecaca;
+      text-shadow: 0 0 6px rgba(248, 113, 113, 0.9);
+    }
+
+    .status.ok {
+      color: #bbf7d0;
+      text-shadow: 0 0 8px rgba(34, 197, 94, 0.9);
+    }
+
+    .hint-bottom {
+      margin-top: 0.9rem;
+      font-size: 0.75rem;
+      color: #67e8f9;
+      text-shadow: 0 0 5px rgba(8, 47, 73, 0.9);
+    }
+
+    .hint-bottom span {
+      font-weight: 600;
+      color: #22c55e;
+    }
+
+    .hud-top {
+      position: fixed;
+      top: 0.4rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #e5e7eb;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 0.2rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.7);
+      box-shadow:
+        0 0 18px rgba(56, 189, 248, 0.9),
+        0 0 24px rgba(15, 23, 42, 0.9);
+      z-index: 3;
+      pointer-events: none;
+      animation: hudPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes hudPulse {
+      0% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+      50% { opacity: 1; transform: translateX(-50%) scale(1.04); }
+      100% { opacity: 0.7; transform: translateX(-50%) scale(0.99); }
+    }
+
+    .hud-bottom {
+      position: fixed;
+      bottom: 0.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.7rem;
+      color: #e5e7eb;
+      padding: 0.25rem 0.8rem;
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: 999px;
+      border: 1px solid rgba(244, 114, 182, 0.8);
+      box-shadow:
+        0 0 18px rgba(236, 72, 153, 0.9),
+        0 0 30px rgba(15, 23, 42, 0.9);
+      z-index: 3;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .hud-bottom .blinker {
+      display: inline-block;
+      width: 10px;
+      text-align: center;
+      color: #22c55e;
+      animation: blink 0.7s steps(2, start) infinite;
+    }
+
+    @keyframes blink {
+      0% { opacity: 0; }
+      50% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      top: 1.2rem;
+      transform: translateX(-50%) translateY(-120%);
+      background: rgba(15, 23, 42, 0.98);
+      color: #e5e7eb;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid #f97316;
+      box-shadow:
+        0 0 20px rgba(0, 0, 0, 0.9),
+        0 0 25px rgba(248, 113, 113, 0.9);
+      font-size: 0.75rem;
+      z-index: 4;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .cursor-aura {
+      position: fixed;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(34, 197, 94, 0.4), transparent 65%);
+      mix-blend-mode: screen;
+      opacity: 0;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.18s ease-out;
+      z-index: 2;
+      filter: blur(1px);
+    }
+
+    @media (max-width: 640px) {
+      .box {
+        padding: 2.1rem 1.4rem 1.7rem;
+      }
+      h2 {
+        font-size: 1.3rem;
+      }
+      .question-title {
+        font-size: 0.95rem;
+      }
+      .hud-top {
+        font-size: 0.65rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="noise-layer"></div>
+  <div class="grid-layer"></div>
+  <div class="orbit-orb orb-1"></div>
+  <div class="orbit-orb orb-2"></div>
+  <div class="orbit-orb orb-3"></div>
+
+  <div class="hud-top" id="hudTop">
+    MODE LABYRINTHE – ERGONOMIE VOLONTAIREMENT CATASTROPHIQUE
+  </div>
+  <div class="hud-bottom">
+    Conseils du zoo : plus tu t’acharnes, plus le renard se marre
+    <span class="blinker">▮</span>
+  </div>
+
+  <div class="cursor-aura" id="cursorAura"></div>
+  <div class="toast" id="toast"></div>
+
+  <main class="scene">
+    <div class="box" id="zooBox">
+      <div class="badge">🦁</div>
+      <div class="badge-right">🦜</div>
+      <div class="badge-chip">zoo quantique – niveau confusion maximale</div>
+
+      <h2>🌳 <span>Labyrinthe du Zoo</span> (version instable)</h2>
+      <p>
+        Bienvenue dans le zoo le plus “ergonomique” du multivers : tout est mignon,<br />
+        mais la logique est en grève.  
+        Tu dois taper le <strong>numéro</strong> de la bonne réponse (1 → 4).  
+        <strong>Une seule erreur = ton renard repart au début.</strong><br/>
+        Et parfois, il veut la <strong>même bonne réponse deux fois de suite</strong>.
+      </p>
+
+      <div class="street-wrapper">
+        <div class="street-label">Chemin à travers l’enclos (version néon)</div>
+        <div class="street">
+          <div class="street-center-line"></div>
+          <span class="street-start">Entrée</span>
+          <span class="street-end">Enclos final</span>
+          <div id="streetPlayer" class="street-player"></div>
+        </div>
+      </div>
+
+      <div id="progress" class="progress"></div>
+
+      <div id="questionTitle" class="question-title"></div>
+      <div id="questionText" class="question-text"></div>
+
+      <div id="options" class="options"></div>
+
+      <div class="answer-zone">
+        <label for="answerInput">Numéro de la réponse</label>
+        <input id="answerInput" type="number" min="1" max="4" placeholder="1–4" />
+        <button class="btn-validate" id="validateBtn" type="button">Valider</button>
+      </div>
+
+      <div id="status" class="status"></div>
+
+      <div class="hint-bottom">
+        Les cases à cocher ne servent à <span>absolument rien</span>.  
+        Elles sont juste contentes d’être au zoo, comme toi ici.
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // 🧩 Trois questions, mauvaise réponse = reset complet
+    const steps = [
+      {
+        title: "Question 1 – Enclos mystère",
+        text: "Dans quel type d’enclos se trouve l’adresse que tu essaies d’écrire ?",
+        options: [
+          "Dans un panneau clair, juste à l’entrée du zoo.",
+          "Dans un vieux carnet oublié par le gardien.",
+          "Sur un panneau bancal entre deux cages vides.",
+          "Sur le dos d’une autruche qui ne tient pas en place."
+        ],
+        correctIndex: 3 // ⚠ Réponse 4
+      },
+      {
+        title: "Question 2 – Niveau de l’enclos",
+        text: "À quel niveau du parc semble se situer cette adresse bizarre ?",
+        options: [
+          "Au rez-de-chaussée, près de la boutique de peluches.",
+          "Au sommet d’une tour d’observation inutile.",
+          "Sous terre, avec les taupes grincheuses.",
+          "Dans une zone “en travaux” depuis 2014."
+        ],
+        correctIndex: 2 // ⚠ Réponse 3
+      },
+      {
+        title: "Question 3 – Code de la jungle",
+        text: "Quel code serait le plus logique pour cet endroit ?",
+        options: [
+          "00000 — zoo officiellement perdu.",
+          "40400 — enclos introuvable.",
+          "12345 — code donné aux touristes.",
+          "99999 — zone réservée aux animaux imaginaires."
+        ],
+        correctIndex: 1 // ⚠ Réponse 2
+      }
+    ];
+
+    const progressEl = document.getElementById("progress");
+    const questionTitleEl = document.getElementById("questionTitle");
+    const questionTextEl = document.getElementById("questionText");
+    const optionsEl = document.getElementById("options");
+    const statusEl = document.getElementById("status");
+    const answerInput = document.getElementById("answerInput");
+    const validateBtn = document.getElementById("validateBtn");
+    const streetPlayer = document.getElementById("streetPlayer");
+    const zooBox = document.getElementById("zooBox");
+    const hudTop = document.getElementById("hudTop");
+    const toast = document.getElementById("toast");
+    const cursorAura = document.getElementById("cursorAura");
+
+    let currentStep = 0;
+    let shuffleInterval = null;
+    let attempts = 0;
+    let stepStreak = 0;
+    let answerDirty = false;
+    let sabotageTimer = null;
+    let toastTimeout = null;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("visible");
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove("visible");
+      }, 1400);
+    }
+
+    function updateStreet() {
+      const min = 10;
+      const max = 90;
+      const ratio = currentStep / steps.length;
+      const pos = min + (max - min) * ratio;
+      streetPlayer.style.left = pos + "%";
+    }
+
+    function shuffleOptions() {
+      const rows = Array.from(optionsEl.children);
+      if (rows.length <= 1) return;
+      for (let i = rows.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [rows[i], rows[j]] = [rows[j], rows[i]];
+      }
+      rows.forEach(row => optionsEl.appendChild(row));
+    }
+
+    function setupShuffle() {
+      if (shuffleInterval) {
+        clearInterval(shuffleInterval);
+      }
+      shuffleInterval = setInterval(shuffleOptions, 450);
+    }
+
+    function clearSabotageTimer() {
+      if (sabotageTimer) {
+        clearTimeout(sabotageTimer);
+        sabotageTimer = null;
+      }
+    }
+
+    function setupSabotage() {
+      clearSabotageTimer();
+      if (!answerDirty) return;
+
+      sabotageTimer = setTimeout(() => {
+        if (answerDirty && answerInput.value !== "") {
+          answerInput.value = "";
+          statusEl.textContent = "Le renard a mangé ta réponse pendant que tu hésitais.";
+          statusEl.classList.remove("ok");
+          showToast("Le renard adore les hésitations. Ta réponse n’existe plus.");
+        }
+      }, 2400 + Math.random() * 2100);
+    }
+
+    function renderStep() {
+      const step = steps[currentStep];
+
+      const streakInfo = stepStreak > 0
+        ? " (confirmation " + (stepStreak + 1) + "/2 demandée)"
+        : "";
+
+      progressEl.textContent =
+        "Question " + (currentStep + 1) + " / " + steps.length +
+        " — une erreur et ton renard retournera à l’entrée." + streakInfo;
+
+      questionTitleEl.textContent = step.title;
+      questionTextEl.textContent = step.text;
+
+      statusEl.textContent = "";
+      statusEl.classList.remove("ok");
+      answerInput.value = "";
+      answerDirty = false;
+      clearSabotageTimer();
+
+      optionsEl.innerHTML = "";
+
+      step.options.forEach((opt, index) => {
+        const row = document.createElement("div");
+        row.className = "option-row";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.tabIndex = -1;
+        checkbox.dataset.optionIndex = index;
+
+        const label = document.createElement("div");
+        label.className = "option-label";
+        label.textContent = (index + 1) + ". " + opt;
+
+        const hint = document.createElement("div");
+        hint.className = "option-hint";
+
+        if (currentStep === 0 && index === 3) {
+          hint.textContent = "(plus c’est instable, plus c’est crédible)";
+        } else if (currentStep === 1 && index === 2) {
+          hint.textContent = "(descendre sous terre, ça ressemble à ce site)";
+        } else if (currentStep === 2 && index === 1) {
+          hint.textContent = "(ce zoo adore les erreurs 404)";
+        } else {
+          hint.textContent = "(option officiellement discutable)";
+        }
+
+        row.appendChild(checkbox);
+        row.appendChild(label);
+        row.appendChild(hint);
+
+        optionsEl.appendChild(row);
+      });
+
+      updateStreet();
+      setupShuffle();
+    }
+
+    function errorMessageByAttempts() {
+      if (attempts < 3) {
+        return "Mauvaise réponse. Ton renard retourne à l’entrée du zoo.";
+      } else if (attempts < 7) {
+        return "Toujours pas… ce zoo commence à te juger très fort.";
+      } else if (attempts < 12) {
+        return "Le renard connaît maintenant le chemin par cœur. Toi, visiblement, non.";
+      } else {
+        return "Statistique officielle : tu aurais pu fermer l’onglet il y a plusieurs tentatives.";
+      }
+    }
+
+    function resetToStart() {
+      attempts++;
+      currentStep = 0;
+      stepStreak = 0;
+      const msg = errorMessageByAttempts();
+      statusEl.textContent = msg;
+      statusEl.classList.remove("ok");
+      zooBox.classList.add("shake");
+      showToast("Reset du labyrinthe. Le renard applaudit en silence.");
+      setTimeout(() => {
+        zooBox.classList.remove("shake");
+      }, 360);
+      updateStreet();
+      setTimeout(() => {
+        renderStep();
+      }, 900);
+    }
+
+    function handleValidate() {
+      const step = steps[currentStep];
+      const value = parseInt(answerInput.value, 10);
+
+      answerDirty = false;
+      clearSabotageTimer();
+
+      if (isNaN(value) || value < 1 || value > step.options.length) {
+        statusEl.textContent =
+          "Tape un numéro entre 1 et " + step.options.length +
+          ". Le renard ne lit pas dans le vide.";
+        statusEl.classList.remove("ok");
+        showToast("Numéro invalide. Le renard ne prend que 1, 2, 3 ou 4.");
+        return;
+      }
+
+      const expectedNumber = step.correctIndex + 1;
+
+      if (value !== expectedNumber) {
+        stepStreak = 0;
+        resetToStart();
+        return;
+      }
+
+      stepStreak++;
+
+      if (stepStreak < 2) {
+        statusEl.textContent =
+          "Le renard te regarde avec suspicion. Retape la même bonne réponse pour le convaincre.";
+        statusEl.classList.add("ok");
+        showToast("Confirmation stupide requise : retape la même bonne réponse.");
+        setupSabotage();
+        return;
+      }
+
+      statusEl.textContent =
+        "Réponse acceptée (deux fois). Ton renard avance d’un enclos dans ce zoo confus.";
+      statusEl.classList.add("ok");
+
+      stepStreak = 0;
+      currentStep++;
+
+      if (currentStep < steps.length) {
+        setTimeout(() => {
+          renderStep();
+        }, 900);
+      } else {
+        statusEl.textContent =
+          "Tu as traversé tout le zoo. Le système décide, à contrecœur, de te laisser continuer…";
+        clearInterval(shuffleInterval);
+        updateStreet();
+        showToast("Accès accordé au niveau suivant du cauchemar ergonomique.");
+        setTimeout(() => {
+          window.location.href = "page3.html";
+        }, 1600);
+      }
+    }
+
+    validateBtn.addEventListener("click", handleValidate);
+
+    answerInput.addEventListener("input", function () {
+      answerDirty = answerInput.value.trim() !== "";
+      if (answerDirty) {
+        setupSabotage();
+      } else {
+        clearSabotageTimer();
+      }
+    });
+
+    answerInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        handleValidate();
+      }
+    });
+
+    const hudMessages = [
+      "MODE LABYRINTHE – ERGONOMIE VOLONTAIREMENT CATASTROPHIQUE",
+      "STATUT : RENARD SUPÉRIEUR, UTILISATEUR EN DOUTE",
+      "CONSEIL : NE FAIS JAMAIS ÇA DANS UN VRAI PROJET",
+      "ZOOM MENTAL : 200% – CONFUSION : 300%",
+      "TIP UX : IL ÉTAIT PLUS SIMPLE DE FERMER LE NAVIGATEUR"
+    ];
+    let hudIndex = 0;
+    setInterval(() => {
+      hudIndex = (hudIndex + 1) % hudMessages.length;
+      hudTop.textContent = hudMessages[hudIndex];
+    }, 4500);
+
+    window.addEventListener("mousemove", (e) => {
+      cursorAura.style.opacity = "1";
+      cursorAura.style.left = e.clientX + "px";
+      cursorAura.style.top = e.clientY + "px";
+    });
+
+    window.addEventListener("mouseleave", () => {
+      cursorAura.style.opacity = "0";
+    });
+
+    // ⚠️ ALERT SPOILER APRÈS 20 SECONDES
+    setTimeout(() => {
+      alert(
+        "🐾 Spoiler du zoo (parce que tu souffres depuis 20 secondes) :\n\n" +
+        "Question 1 → réponse 4\n" +
+        "Question 2 → réponse 3\n" +
+        "Question 3 → réponse 2\n\n" +
+        "Et le renard exige chaque bonne réponse DEUX FOIS de suite. 😈"
+      );
+    }, 20000);
+
+    // init
+    renderStep();
+  </script>
+</body>
+</html>

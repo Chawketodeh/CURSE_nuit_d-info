@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Page 4 – Worst Game of Thrones Form Ever</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* 💀 GLOBAL HORROR THEME */
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden; /* on gère le "scroll" à la main en JS */
+      cursor: crosshair;
+    }
+
+    body {
+      /* mélange feu / glace ultra moche */
+      background:
+        repeating-linear-gradient(45deg, #ff00ff 0 10px, #00ffff 10px 20px),
+        radial-gradient(circle at top, #111827 0, #020617 50%, #000 100%);
+      background-blend-mode: screen, normal;
+      font-family: "Comic Sans MS", "Papyrus", cursive, system-ui, sans-serif;
+      color: #f9fafb;
+      user-select: none;
+    }
+
+    .static-noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(0,0,0,0.3) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.3) 1px, transparent 1px);
+      background-size: 100% 2px, 2px 100%;
+      mix-blend-mode: multiply;
+      opacity: 0.8;
+      z-index: 1;
+      animation: noiseMove 0.3s steps(2, end) infinite;
+    }
+
+    @keyframes noiseMove {
+      0% { transform: translate(0,0); }
+      50% { transform: translate(1px, -1px); }
+      100% { transform: translate(-1px, 1px); }
+    }
+
+    .ghost-text {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-transform: uppercase;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      letter-spacing: 0.5em;
+      color: rgba(15, 23, 42, 0.9);
+      text-shadow:
+        0 0 20px rgba(220, 38, 38, 0.7),
+        0 0 45px rgba(37, 99, 235, 0.7);
+      mix-blend-mode: difference;
+      z-index: 1;
+      pointer-events: none;
+      animation: ghostPulse 5s ease-in-out infinite;
+    }
+
+    @keyframes ghostPulse {
+      0% { opacity: 0.15; transform: translateY(10px) scale(1); }
+      50% { opacity: 0.4; transform: translateY(0) scale(1.04); }
+      100% { opacity: 0.1; transform: translateY(-6px) scale(0.97); }
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+    }
+
+    .card {
+      width: min(900px, 100%);
+      max-height: 95vh;
+      background:
+        repeating-linear-gradient(90deg, #1f2937 0 10px, #111827 10px 20px);
+      border-radius: 24px 0 24px 0;
+      border: 4px double #fbbf24;
+      box-shadow:
+        0 0 40px rgba(0,0,0,0.9),
+        0 0 60px rgba(236, 72, 153, 0.8);
+      padding: 1.6rem 1.4rem 1.2rem;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 0.7rem;
+      overflow: hidden;
+      position: relative;
+      transform-origin: center;
+      transition: transform 0.1s ease;
+    }
+
+    /* dragon et épée qui gênent la lecture */
+    .dragon {
+      position: absolute;
+      top: -20px;
+      left: -10px;
+      font-size: 3rem;
+      transform: rotate(-12deg);
+      text-shadow: 0 0 20px rgba(248, 113, 113, 0.9);
+      pointer-events: none;
+    }
+
+    .sword {
+      position: absolute;
+      bottom: -10px;
+      right: -5px;
+      font-size: 3.2rem;
+      transform: rotate(16deg);
+      text-shadow: 0 0 20px rgba(59, 130, 246, 0.8);
+      pointer-events: none;
+    }
+
+    .top-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.8rem;
+      color: #fbbf24;
+      font-family: "Times New Roman", serif;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 2px dashed #facc15;
+      background: radial-gradient(circle at 0 0, #7f1d1d, #111827);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.7rem;
+    }
+
+    .chip span {
+      font-size: 1rem;
+    }
+
+    .timer {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer span {
+      color: #22c55e;
+      font-weight: 700;
+    }
+
+    .header {
+      text-align: center;
+      font-family: "Papyrus", "Comic Sans MS", fantasy;
+    }
+
+    .tagline {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: #f97316;
+      text-shadow: 0 0 10px rgba(248, 113, 113, 0.8);
+      margin-bottom: 0.4rem;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+      color: #e5e7eb;
+      text-shadow:
+        2px 2px 0 #b91c1c,
+        -2px -2px 0 #1d4ed8,
+        0 0 20px rgba(248, 113, 113, 0.9);
+      animation: titleWiggle 2.8s infinite;
+    }
+
+    @keyframes titleWiggle {
+      0% { transform: skewX(0deg); }
+      25% { transform: skewX(6deg); }
+      50% { transform: skewX(-4deg); }
+      75% { transform: skewX(3deg); }
+      100% { transform: skewX(0deg); }
+    }
+
+    h1 span {
+      color: #f97316;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: #e5e7eb;
+      line-height: 1.6;
+    }
+
+    .subtitle strong {
+      color: #fbbf24;
+      text-decoration: underline wavy #f97316;
+    }
+
+    .content {
+      margin-top: 0.4rem;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 0.7rem;
+      max-height: 100%;
+    }
+
+    @media (max-width: 780px) {
+      .content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Scroll de texte moche */
+    .scroll-zone {
+      border-radius: 18px;
+      border: 3px ridge #f97316;
+      background:
+        linear-gradient(135deg, rgba(248, 113, 113, 0.4), rgba(59, 130, 246, 0.4));
+      overflow: hidden;
+      position: relative;
+    }
+
+    .scroll-header {
+      padding: 0.35rem 0.6rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      background: rgba(15, 23, 42, 0.88);
+      border-bottom: 2px solid #b91c1c;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .scroll-header span:last-child {
+      color: #fbbf24;
+      font-style: italic;
+    }
+
+    .scroll-inner {
+      position: relative;
+      height: 100%;
+      max-height: 260px;
+      overflow-y: scroll;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .scroll-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .scroll-text {
+      padding: 0.6rem 0.8rem 1rem;
+      font-size: 0.82rem;
+      color: #111827;
+      text-align: justify;
+      line-height: 1.8;
+      background:
+        repeating-linear-gradient(0deg, #fef3c7 0 2px, #fcd34d 2px 4px);
+      text-shadow: 0 0 3px rgba(252, 165, 165, 0.7);
+      animation: textBreath 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes textBreath {
+      0% { letter-spacing: 0.02em; }
+      100% { letter-spacing: 0.16em; }
+    }
+
+    .scroll-text p {
+      margin-bottom: 0.7rem;
+    }
+
+    .scroll-text .highlight {
+      background: #ef4444;
+      color: #f9fafb;
+      padding: 0 0.2rem;
+      border-radius: 4px;
+    }
+
+    .scroll-text .house {
+      color: #1d4ed8;
+      font-weight: 700;
+    }
+
+    /* FORMULAIRE HORRIBLE */
+    .form-zone {
+      border-radius: 18px;
+      border: 3px double #22c55e;
+      background: radial-gradient(circle at top, #0f172a, #1f2937);
+      padding: 0.7rem 0.7rem 0.9rem;
+      color: #e5e7eb;
+      font-size: 0.82rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-title {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.78rem;
+      color: #4ade80;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .field {
+      margin-bottom: 0.5rem;
+      text-align: left;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 0.15rem;
+      color: #a5b4fc;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 0.35rem 0.45rem;
+      border-radius: 999px;
+      border: 2px solid #f97316;
+      background: rgba(15, 23, 42, 0.9);
+      color: #f9fafb;
+      font-size: 0.82rem;
+      outline: none;
+      box-shadow: 0 0 10px rgba(248, 113, 113, 0.7);
+      font-family: "Comic Sans MS", cursive;
+    }
+
+    .field input::placeholder {
+      color: #fca5a5;
+    }
+
+    .house-hint {
+      font-size: 0.7rem;
+      color: #f97316;
+      margin-top: 0.1rem;
+      line-height: 1.3;
+    }
+
+    .checkboxes {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      margin-top: 0.25rem;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.76rem;
+    }
+
+    .checkbox-row input {
+      width: 14px;
+      height: 14px;
+      accent-color: #ef4444;
+      cursor: pointer;
+    }
+
+    .submit-zone {
+      margin-top: 0.5rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .btn-submit {
+      border-radius: 999px;
+      border: 3px solid #dc2626;
+      padding: 0.45rem 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 700;
+      background: conic-gradient(from 0deg, #dc2626, #f97316, #fbbf24, #dc2626);
+      color: #0b1120;
+      cursor: pointer;
+      box-shadow:
+        0 0 20px rgba(248, 113, 113, 0.9),
+        0 0 35px rgba(234, 179, 8, 0.9);
+      position: relative;
+      transition: transform 0.05s ease, box-shadow 0.05s ease, top 0.05s ease, left 0.05s ease;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px) scale(1.03) rotate(-1deg);
+      box-shadow:
+        0 0 30px rgba(248, 113, 113, 1),
+        0 0 50px rgba(234, 179, 8, 1);
+    }
+
+    .status {
+      margin-top: 0.4rem;
+      font-size: 0.75rem;
+      min-height: 1.2rem;
+      color: #fca5a5;
+      text-align: center;
+    }
+
+    .status.ok {
+      color: #4ade80;
+    }
+
+    .bottom {
+      margin-top: 0.4rem;
+      font-size: 0.78rem;
+      color: #e5e7eb;
+      text-align: center;
+      font-family: "Times New Roman", serif;
+    }
+
+    .bottom span {
+      color: #f97316;
+      text-decoration: line-through;
+    }
+
+    .blinker {
+      display: inline-block;
+      width: 10px;
+      text-align: center;
+      color: #22c55e;
+      animation: blink 0.6s steps(2, start) infinite;
+    }
+
+    @keyframes blink {
+      0% { opacity: 0; }
+      50% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(140%);
+      background: rgba(15, 23, 42, 0.98);
+      color: #fecaca;
+      border-radius: 999px;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.76rem;
+      border: 2px solid #ef4444;
+      box-shadow: 0 0 20px rgba(0,0,0,0.9);
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 10;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="static-noise"></div>
+  <div class="ghost-text">GAME&nbsp;OF&nbsp;FORMS</div>
+
+  <div class="wrapper">
+    <div class="card" id="card">
+      <div class="dragon">🐉</div>
+      <div class="sword">🗡️</div>
+
+      <div class="top-line">
+        <div class="chip">
+          <span>🔥</span>
+          Dernière page – Trône de Formulaire
+        </div>
+        <div class="timer">
+          Temps sacrifié à Westerform : <span id="timeSpent">0</span>s
+        </div>
+      </div>
+
+      <div class="header">
+        <div class="tagline">When you play the form, you win or you close the tab</div>
+        <h1>Game of <span>Forms</span></h1>
+        <p class="subtitle">
+          Tu es arrivé au bout du site.  
+          En récompense, voici le <strong>pire formulaire Game of Thrones</strong> :
+          illisible, inutile, et vaguement insultant pour ton temps de cerveau.
+        </p>
+      </div>
+
+      <div class="content">
+        <!-- Texte pseudo-lore impossible à lire confortablement -->
+        <div class="scroll-zone">
+          <div class="scroll-header">
+            <span>Chronique officielle des formulaires de Westeros</span>
+            <span>Volume XIII (non validé)</span>
+          </div>
+          <div class="scroll-inner" id="scrollInner">
+            <div class="scroll-text" id="scrollText">
+              <p>
+                Dans les sept royaumes de Westeros, on raconte qu’il existe un trône bien plus redouté
+                que le Trône de Fer : le <span class="highlight">Trône des Champs Obligatoires</span>.
+                Ceux qui s’y assoient doivent remplir des formulaires sans fin, sans ergonomie, et sans
+                la moindre pitié pour leurs poignets.
+              </p>
+              <p>
+                La <span class="house">Maison Clique-trop-vite</span> ne lit jamais les conditions
+                générales. La <span class="house">Maison Recharge-la-page</span> perd tout à chaque
+                rafraîchissement. Quant à <span class="house">Maison Mot_de_passe_oublié</span>, elle ne
+                connaît que la honte.
+              </p>
+              <p>
+                Au nord du Mur des bonnes pratiques, les champs ne se souviennent jamais de tes données.
+                Au sud, les boutons sont placés à des endroits aléatoires, parfois hors de l’écran, parfois
+                sous d’autres éléments, comme si le CSS lui-même avait décidé de te juger.
+              </p>
+              <p>
+                On raconte que les Dragons de la productivité ont tenté de brûler cette page, mais que
+                la propriété <span class="highlight">position: fixed</span> l’a maintenue en vie.
+              </p>
+              <p>
+                Aucun mestre ne veut documenter ce formulaire. Aucun chevalier ne veut l’utiliser.
+                Pourtant, toi, utilisateur, tu es là, à lire ces lignes beaucoup trop longues pour un
+                écran beaucoup trop petit.
+              </p>
+              <p>
+                Certains disent que si tu arrives un jour à soumettre ce formulaire,
+                les Sept t’accorderont une session de navigation sans captcha, sans cookies,
+                et sans pop-up de newsletter.
+              </p>
+              <p>
+                D’autres affirment que ce n’est qu’un mythe, et que le bouton “Envoyer” ne mène
+                qu’à un simple <span class="highlight">alert()</span>.
+              </p>
+              <p>
+                Dans tous les cas, n’oublie jamais : dans ce royaume,
+                <span class="highlight">le formulaire a toujours le dernier mot</span>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FORMULAIRE IMPOSSIBLE MAIS THÉORIQUEMENT FAISABLE -->
+        <div class="form-zone">
+          <div class="form-title">
+            Formulaire d’Allégeance au Trône de Formulaire
+          </div>
+
+          <div class="field">
+            <label for="nameInput">Nom du prétendant au trône</label>
+            <input id="nameInput" type="text" placeholder="Écris ton nom... si tu oses" />
+          </div>
+
+          <div class="field">
+            <label for="houseInput">Maison préférée</label>
+            <input
+              id="houseInput"
+              type="text"
+              placeholder="Indice : pas Stark ni Lannister"
+            />
+            <div class="house-hint">
+              Pour être accepté, tu dois écrire EXACTEMENT :  
+              <code>House_of_the_404_Throne</code> (oui, c’est stupide).
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="charSelect">Personnage “préféré”</label>
+            <select id="charSelect">
+              <option value="">– Choisir un personnage (?) –</option>
+              <option value="jon">Jon Snow (ne sait rien)</option>
+              <option value="cersei">Cersei (a tout cassé)</option>
+              <option value="dany">Daenerys (dracarys sur UX)</option>
+              <option value="form">Ce formulaire (le vrai méchant)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Serments absurdes</label>
+            <div class="checkboxes">
+              <label class="checkbox-row">
+                <input type="checkbox" id="cb1" />
+                <span>Je jure solennellement de ne jamais lire les CGU.</span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="cb2" />
+                <span>Je promets de cliquer sur tous les cookies “Accepter”.</span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="cb3" />
+                <span>Je reconnais que ce formulaire est objectivement une mauvaise idée.</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="submit-zone">
+            <button class="btn-submit" type="button" id="submitBtn">
+              Envoyer ma honte
+            </button>
+            <div id="status" class="status"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom">
+        Fin de la saga. Il n’y a pas de bouton <span>Retour</span>.  
+        Il n’y a que toi, ce formulaire, et le petit X de l’onglet <span class="blinker">▮</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Le clavier a prêté serment à une autre maison.</div>
+
+  <script>
+    (function () {
+      const timeSpan = document.getElementById("timeSpent");
+      const scrollInner = document.getElementById("scrollInner");
+      const scrollText = document.getElementById("scrollText");
+      const toast = document.getElementById("toast");
+      const card = document.getElementById("card");
+      const houseInput = document.getElementById("houseInput");
+      const charSelect = document.getElementById("charSelect");
+      const cb1 = document.getElementById("cb1");
+      const cb2 = document.getElementById("cb2");
+      const cb3 = document.getElementById("cb3");
+      const submitBtn = document.getElementById("submitBtn");
+      const statusEl = document.getElementById("status");
+
+      // ⏱ compteur temps coincé sur cette horreur
+      let seconds = 0;
+      setInterval(() => {
+        seconds++;
+        timeSpan.textContent = seconds.toString();
+      }, 1000);
+
+      // 🌀 Auto-scroll inversé et capricieux
+      let direction = 1;
+      function autoScroll() {
+        const maxScroll = scrollInner.scrollHeight - scrollInner.clientHeight;
+        const current = scrollInner.scrollTop;
+
+        const speed = 0.3 + Math.random() * 0.9;
+        let next = current + direction * speed;
+
+        if (next <= 0) {
+          next = 0;
+          direction = 1;
+        } else if (next >= maxScroll) {
+          next = maxScroll;
+          direction = -1;
+        }
+
+        if (Math.random() < 0.008) {
+          next = Math.random() < 0.5 ? 0 : maxScroll;
+        }
+
+        scrollInner.scrollTop = next;
+        requestAnimationFrame(autoScroll);
+      }
+      autoScroll();
+
+      // Inverser le scroll de la souris et le rendre inutile
+      scrollInner.addEventListener("wheel", function (e) {
+        e.preventDefault();
+        scrollInner.scrollTop -= e.deltaY; // inversé
+      }, { passive: false });
+
+      // Petit glitch périodique du texte
+      let phase = 0;
+      setInterval(() => {
+        phase = (phase + 1) % 3;
+        scrollText.classList.remove("distort-soft", "distort-hard");
+        if (phase === 1) {
+          scrollText.classList.add("distort-soft");
+        } else if (phase === 2) {
+          scrollText.classList.add("distort-hard");
+        }
+      }, 1500 + Math.random() * 700);
+
+      // Classes pour les distorsions
+      // (injectées via JS car déjà prévues dans le CSS)
+      scrollText.classList.add("distort-soft"); // on démarre direct un peu moche
+
+      // Effet de secousse légère sur la card quand la souris bouge
+      window.addEventListener("mousemove", (e) => {
+        const x = (e.clientX / window.innerWidth) - 0.5;
+        const y = (e.clientY / window.innerHeight) - 0.5;
+        const rotateX = y * 4;
+        const rotateY = -x * 4;
+        card.style.transform =
+          "rotateX(" + rotateX + "deg) rotateY(" + rotateY + "deg) scale(1.01)";
+      });
+
+      window.addEventListener("mouseleave", () => {
+        card.style.transform = "rotateX(0deg) rotateY(0deg) scale(1)";
+      });
+
+      // 🔒 Clavier bloqué = toast
+      let toastTimeout = null;
+      function showToast(msg) {
+        if (msg) {
+          toast.textContent = msg;
+        } else {
+          toast.textContent = "Le clavier a prêté serment à une autre maison.";
+        }
+        toast.classList.add("visible");
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.remove("visible");
+        }, 1200);
+      }
+
+      window.addEventListener("keydown", (e) => {
+        // On laisse ESC au cas où, mais on bloque tout le reste
+        if (e.key !== "Escape") {
+          e.preventDefault();
+          showToast();
+        }
+      });
+
+      // Clic droit interdit (parce que pourquoi pas)
+      window.addEventListener("contextmenu", (e) => {
+        e.preventDefault();
+        showToast("Même le clic droit n’a pas de pouvoir ici.");
+      });
+
+      // Personnages qui changent de label aléatoirement
+      const originalOptions = Array.from(charSelect.options).map(o => o.textContent);
+      setInterval(() => {
+        if (Math.random() < 0.5) {
+          const idx = Math.floor(Math.random() * charSelect.options.length);
+          const opt = charSelect.options[idx];
+          const randomText = [
+            "Personnage supprimé en saison 8",
+            "Bug de scénario",
+            "Spoiler annulé",
+            "Formulaire > tous les persos"
+          ][Math.floor(Math.random() * 4)];
+          opt.textContent = randomText;
+        } else {
+          // remettre parfois un texte d'origine
+          originalOptions.forEach((t, i) => {
+            if (charSelect.options[i]) charSelect.options[i].textContent = t;
+          });
+        }
+      }, 2000);
+
+      // Checkboxes qui se rebellent
+      setInterval(() => {
+        if (Math.random() < 0.4) {
+          cb2.checked = !cb2.checked;
+        }
+        if (Math.random() < 0.2) {
+          cb1.checked = false;
+        }
+      }, 1800);
+
+      // Bouton qui bouge sous la souris
+      submitBtn.addEventListener("mousemove", (e) => {
+        const rect = submitBtn.getBoundingClientRect();
+        const offsetX = (e.clientX - rect.left) / rect.width - 0.5;
+        const offsetY = (e.clientY - rect.top) / rect.height - 0.5;
+        submitBtn.style.left = (offsetX * 6) + "px";
+        submitBtn.style.top = (offsetY * 6) + "px";
+      });
+
+      submitBtn.addEventListener("mouseleave", () => {
+        submitBtn.style.left = "0px";
+        submitBtn.style.top = "0px";
+      });
+
+      // Validation ultra stupide mais possible
+      submitBtn.addEventListener("click", () => {
+        const houseValue = houseInput.value.trim();
+        const charValue = charSelect.value;
+        const okHouse = (houseValue === "House_of_the_404_Throne");
+        const okChar = (charValue !== "");
+        const okCbs = cb1.checked && cb2.checked && cb3.checked;
+
+        if (!okHouse || !okChar || !okCbs) {
+          statusEl.classList.remove("ok");
+          statusEl.textContent =
+            "Rejeté par le Conseil : maison EXACTE + personnage choisi + les 3 cases doivent être cochées.";
+          return;
+        }
+
+        statusEl.classList.add("ok");
+        statusEl.textContent =
+          "Accepté par le Trône de Formulaire (mais tu n’en tireras aucune satisfaction).";
+
+        setTimeout(() => {
+          alert("Félicitations, tu as gagné le droit de fermer cet onglet.");
+        }, 800);
+      });
+
+      // Empêcher le retour arrière (un peu)
+      history.pushState(null, "", location.href);
+      window.addEventListener("popstate", function () {
+        history.pushState(null, "", location.href);
+      });
+    })();
+  </script>
+</body>
+</html>
